@@ -1,0 +1,1540 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 1,
+    "show": 484,
+    "database": 2,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63,
+    "ddlScripts": {
+      "before": "CREATE TABLE Departamento\n(\n  id_departamento INT         NOT NULL,\n  nombre          VARCHAR(80) NOT NULL,\n  CONSTRAINT PK_Departamento PRIMARY KEY (id_departamento)\n)\nGO\n\nALTER TABLE Departamento\n  ADD CONSTRAINT UQ_Departamento_nombre UNIQUE (nombre)\nGO\n\nCREATE TABLE Provincia\n(\n  id_provincia    INT         NOT NULL,\n  id_departamento INT         NOT NULL,\n  nombre          VARCHAR(80) NOT NULL,\n  CONSTRAINT PK_Provincia PRIMARY KEY (id_provincia)\n)\nGO\n\nALTER TABLE Provincia\n  ADD CONSTRAINT UQ_Provincia_dept_nombre UNIQUE (id_departamento, nombre)\nGO\n\nCREATE TABLE Distrito\n(\n  id_distrito  INT         NOT NULL,\n  id_provincia INT         NOT NULL,\n  nombre       VARCHAR(80) NOT NULL,\n  zona_urbana  VARCHAR(50) NULL,\n  CONSTRAINT PK_Distrito PRIMARY KEY (id_distrito)\n)\nGO\n\nALTER TABLE Distrito\n  ADD CONSTRAINT UQ_Distrito_prov_nombre UNIQUE (id_provincia, nombre)\nGO\n\nCREATE TABLE IndicadorSeguridad\n(\n  id_indicador           INT          NOT NULL,\n  id_distrito            INT          NOT NULL,\n  tasa_victimizacion     DECIMAL(5,2) NOT NULL,\n  percepcion_inseguridad DECIMAL(5,2) NOT NULL,\n  periodo_medicion       VARCHAR(20)  NOT NULL,\n  fuente                 VARCHAR(100) NOT NULL,\n  CONSTRAINT PK_IndicadorSeguridad PRIMARY KEY (id_indicador)\n)\nGO\n\nALTER TABLE IndicadorSeguridad\n  ADD CONSTRAINT UQ_IndicadorSeguridad_medicion UNIQUE (id_distrito, periodo_medicion, fuente)\nGO\n\nCREATE TABLE TipoServicio\n(\n  id_tipo_servicio INT         NOT NULL,\n  nombre           VARCHAR(50) NOT NULL,\n  CONSTRAINT PK_TipoServicio PRIMARY KEY (id_tipo_servicio)\n)\nGO\n\nALTER TABLE TipoServicio\n  ADD CONSTRAINT UQ_TipoServicio_nombre UNIQUE (nombre)\nGO\n\nCREATE TABLE ServicioEsencial\n(\n  id_servicio      INT          NOT NULL,\n  id_tipo_servicio INT          NOT NULL,\n  id_distrito      INT          NOT NULL,\n  nombre_servicio  VARCHAR(150) NOT NULL,\n  direccion        VARCHAR(200) NULL,\n  CONSTRAINT PK_ServicioEsencial PRIMARY KEY (id_servicio)\n)\nGO\n\nCREATE TABLE EmpresaDesarrolladora\n(\n  id_empresa        INT          NOT NULL,\n  razon_social      VARCHAR(150) NOT NULL,\n  ruc               CHAR(11)     NOT NULL,\n  telefono_contacto VARCHAR(15)  NOT NULL,\n  correo_contacto   VARCHAR(100) NOT NULL,\n  sitio_web         VARCHAR(150) NULL,\n  CONSTRAINT PK_EmpresaDesarrolladora PRIMARY KEY (id_empresa)\n)\nGO\n\nALTER TABLE EmpresaDesarrolladora\n  ADD CONSTRAINT UQ_EmpresaDesarrolladora_ruc UNIQUE (ruc)\nGO\n\nALTER TABLE EmpresaDesarrolladora\n  ADD CONSTRAINT UQ_EmpresaDesarrolladora_correo_contacto UNIQUE (correo_contacto)\nGO\n\nCREATE TABLE ProyectoHabitacional\n(\n  id_proyecto         INT           NOT NULL,\n  id_empresa          INT           NOT NULL,\n  id_distrito         INT           NOT NULL,\n  nombre_proyecto     VARCHAR(150)  NOT NULL,\n  direccion           VARCHAR(200)  NOT NULL,\n  latitud             DECIMAL(9,6)  NOT NULL,\n  longitud            DECIMAL(9,6)  NOT NULL,\n  tipo_vivienda       VARCHAR(20)   NOT NULL,\n  precio_base         DECIMAL(12,2) NOT NULL,\n  gasto_mantenimiento DECIMAL(8,2)  NOT NULL,\n  metraje             DECIMAL(6,2)  NOT NULL,\n  estado_comercial    VARCHAR(20)   NOT NULL,\n  fecha_publicacion   DATE          NOT NULL,\n  CONSTRAINT PK_ProyectoHabitacional PRIMARY KEY (id_proyecto)\n)\nGO\n\nCREATE TABLE ProyectoServicio\n(\n  id_proyecto  INT          NOT NULL,\n  id_servicio  INT          NOT NULL,\n  distancia_km DECIMAL(5,2) NOT NULL,\n  CONSTRAINT PK_ProyectoServicio PRIMARY KEY (id_proyecto, id_servicio)\n)\nGO\n\nCREATE TABLE OpcionMovilidad\n(\n  id_movilidad       INT          NOT NULL,\n  id_proyecto        INT          NOT NULL,\n  medio_transporte   VARCHAR(30)  NOT NULL,\n  destino_referencia VARCHAR(150) NOT NULL,\n  tiempo_estimado    INT          NOT NULL,\n  costo_estimado     DECIMAL(6,2) NOT NULL,\n  distancia_km       DECIMAL(5,2) NOT NULL,\n  CONSTRAINT PK_OpcionMovilidad PRIMARY KEY (id_movilidad)\n)\nGO\n\nCREATE TABLE Subsidio\n(\n  id_subsidio            INT           NOT NULL,\n  nombre_subsidio        VARCHAR(100)  NOT NULL,\n  entidad_otorgante      VARCHAR(100)  NOT NULL,\n  monto_maximo           DECIMAL(10,2) NOT NULL,\n  ingreso_max            DECIMAL(10,2) NOT NULL,\n  ahorro_min             DECIMAL(10,2) NOT NULL,\n  precio_vivienda        DECIMAL(12,2) NOT NULL,\n  descripcion_requisitos VARCHAR(500)  NOT NULL,\n  vigente                VARCHAR(15)   NOT NULL,\n  CONSTRAINT PK_Subsidio PRIMARY KEY (id_subsidio)\n)\nGO\n\nALTER TABLE Subsidio\n  ADD CONSTRAINT UQ_Subsidio_nombre_subsidio UNIQUE (nombre_subsidio)\nGO\n\nCREATE TABLE ProyectoSubsidio\n(\n  id_proyecto INT NOT NULL,\n  id_subsidio INT NOT NULL,\n  CONSTRAINT PK_ProyectoSubsidio PRIMARY KEY (id_proyecto, id_subsidio)\n)\nGO\n\nCREATE TABLE Usuario\n(\n  id_usuario            INT          NOT NULL,\n  nombre                VARCHAR(100) NOT NULL,\n  apellido              VARCHAR(100) NOT NULL,\n  correo                VARCHAR(100) NOT NULL,\n  contrasena_hash       VARCHAR(255) NOT NULL,\n  telefono              VARCHAR(15)  NOT NULL,\n  fecha_nacimiento      DATE         NOT NULL,\n  sector_socioeconomico CHAR(1)      NOT NULL,\n  fecha_registro        DATE         NOT NULL,\n  CONSTRAINT PK_Usuario PRIMARY KEY (id_usuario)\n)\nGO\n\nALTER TABLE Usuario\n  ADD CONSTRAINT UQ_Usuario_correo UNIQUE (correo)\nGO\n\nCREATE TABLE PerfilFinanciero\n(\n  id_perfil               INT           NOT NULL,\n  id_usuario              INT           NOT NULL,\n  ingreso_mensual         DECIMAL(10,2) NOT NULL,\n  ahorro_disponible       DECIMAL(10,2) NOT NULL,\n  capacidad_endeudamiento DECIMAL(12,2) NOT NULL,\n  fecha_actualizacion     DATE          NOT NULL,\n  CONSTRAINT PK_PerfilFinanciero PRIMARY KEY (id_perfil)\n)\nGO\n\nALTER TABLE PerfilFinanciero\n  ADD CONSTRAINT UQ_PerfilFinanciero_id_usuario UNIQUE (id_usuario)\nGO\n\nCREATE TABLE EvaluacionSubsidio\n(\n  id_perfil        INT         NOT NULL,\n  id_subsidio      INT         NOT NULL,\n  es_elegible      VARCHAR(15) NOT NULL,\n  fecha_evaluacion DATE        NOT NULL,\n  CONSTRAINT PK_EvaluacionSubsidio PRIMARY KEY (id_perfil, id_subsidio)\n)\nGO\n\nCREATE TABLE ComparacionViabilidad\n(\n  id_comparacion    INT          NOT NULL,\n  id_usuario        INT          NOT NULL,\n  fecha_comparacion DATETIME     NOT NULL,\n  resultado_resumen VARCHAR(500) NULL,\n  CONSTRAINT PK_ComparacionViabilidad PRIMARY KEY (id_comparacion)\n)\nGO\n\nCREATE TABLE DetalleComparacion\n(\n  id_comparacion     INT           NOT NULL,\n  id_proyecto        INT           NOT NULL,\n  costo_mensual      DECIMAL(10,2) NOT NULL,\n  puntaje_viabilidad DECIMAL(5,2)  NOT NULL,\n  CONSTRAINT PK_DetalleComparacion PRIMARY KEY (id_comparacion, id_proyecto)\n)\nGO\n\nCREATE TABLE Favorito\n(\n  id_usuario     INT      NOT NULL,\n  id_proyecto    INT      NOT NULL,\n  fecha_guardado DATETIME NOT NULL,\n  CONSTRAINT PK_Favorito PRIMARY KEY (id_usuario, id_proyecto)\n)\nGO\n\nCREATE TABLE [Lead]\n(\n  id_lead          INT         NOT NULL,\n  id_usuario       INT         NOT NULL,\n  id_proyecto      INT         NOT NULL,\n  fecha_generacion DATETIME    NOT NULL,\n  estado_contacto  VARCHAR(20) NOT NULL,\n  canal_origen     VARCHAR(30) NOT NULL,\n  CONSTRAINT PK_Lead PRIMARY KEY (id_lead)\n)\nGO\n\nALTER TABLE Provincia\n  ADD CONSTRAINT FK_Departamento_TO_Provincia\n    FOREIGN KEY (id_departamento)\n    REFERENCES Departamento (id_departamento)\nGO\n\nALTER TABLE Distrito\n  ADD CONSTRAINT FK_Provincia_TO_Distrito\n    FOREIGN KEY (id_provincia)\n    REFERENCES Provincia (id_provincia)\nGO\n\nALTER TABLE IndicadorSeguridad\n  ADD CONSTRAINT FK_Distrito_TO_IndicadorSeguridad\n    FOREIGN KEY (id_distrito)\n    REFERENCES Distrito (id_distrito)\nGO\n\nALTER TABLE ServicioEsencial\n  ADD CONSTRAINT FK_TipoServicio_TO_ServicioEsencial\n    FOREIGN KEY (id_tipo_servicio)\n    REFERENCES TipoServicio (id_tipo_servicio)\nGO\n\nALTER TABLE ServicioEsencial\n  ADD CONSTRAINT FK_Distrito_TO_ServicioEsencial\n    FOREIGN KEY (id_distrito)\n    REFERENCES Distrito (id_distrito)\nGO\n\nALTER TABLE ProyectoHabitacional\n  ADD CONSTRAINT FK_EmpresaDesarrolladora_TO_ProyectoHabitacional\n    FOREIGN KEY (id_empresa)\n    REFERENCES EmpresaDesarrolladora (id_empresa)\nGO\n\nALTER TABLE ProyectoHabitacional\n  ADD CONSTRAINT FK_Distrito_TO_ProyectoHabitacional\n    FOREIGN KEY (id_distrito)\n    REFERENCES Distrito (id_distrito)\nGO\n\nALTER TABLE ProyectoServicio\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_ProyectoServicio\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO\n\nALTER TABLE ProyectoServicio\n  ADD CONSTRAINT FK_ServicioEsencial_TO_ProyectoServicio\n    FOREIGN KEY (id_servicio)\n    REFERENCES ServicioEsencial (id_servicio)\nGO\n\nALTER TABLE OpcionMovilidad\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_OpcionMovilidad\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO\n\nALTER TABLE ProyectoSubsidio\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_ProyectoSubsidio\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO\n\nALTER TABLE ProyectoSubsidio\n  ADD CONSTRAINT FK_Subsidio_TO_ProyectoSubsidio\n    FOREIGN KEY (id_subsidio)\n    REFERENCES Subsidio (id_subsidio)\nGO\n\nALTER TABLE PerfilFinanciero\n  ADD CONSTRAINT FK_Usuario_TO_PerfilFinanciero\n    FOREIGN KEY (id_usuario)\n    REFERENCES Usuario (id_usuario)\nGO\n\nALTER TABLE EvaluacionSubsidio\n  ADD CONSTRAINT FK_PerfilFinanciero_TO_EvaluacionSubsidio\n    FOREIGN KEY (id_perfil)\n    REFERENCES PerfilFinanciero (id_perfil)\nGO\n\nALTER TABLE EvaluacionSubsidio\n  ADD CONSTRAINT FK_Subsidio_TO_EvaluacionSubsidio\n    FOREIGN KEY (id_subsidio)\n    REFERENCES Subsidio (id_subsidio)\nGO\n\nALTER TABLE ComparacionViabilidad\n  ADD CONSTRAINT FK_Usuario_TO_ComparacionViabilidad\n    FOREIGN KEY (id_usuario)\n    REFERENCES Usuario (id_usuario)\nGO\n\nALTER TABLE DetalleComparacion\n  ADD CONSTRAINT FK_ComparacionViabilidad_TO_DetalleComparacion\n    FOREIGN KEY (id_comparacion)\n    REFERENCES ComparacionViabilidad (id_comparacion)\nGO\n\nALTER TABLE DetalleComparacion\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_DetalleComparacion\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO\n\nALTER TABLE Favorito\n  ADD CONSTRAINT FK_Usuario_TO_Favorito\n    FOREIGN KEY (id_usuario)\n    REFERENCES Usuario (id_usuario)\nGO\n\nALTER TABLE Favorito\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_Favorito\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO\n\nALTER TABLE [Lead]\n  ADD CONSTRAINT FK_Usuario_TO_Lead\n    FOREIGN KEY (id_usuario)\n    REFERENCES Usuario (id_usuario)\nGO\n\nALTER TABLE [Lead]\n  ADD CONSTRAINT FK_ProyectoHabitacional_TO_Lead\n    FOREIGN KEY (id_proyecto)\n    REFERENCES ProyectoHabitacional (id_proyecto)\nGO",
+      "after": ""
+    }
+  },
+  "doc": {
+    "tableIds": [
+      "03hcawi8hu4fi9swbu4cdf8xa",
+      "03hcawi8hzn408gdujug0rndm",
+      "03hcawi8hzn408gduk1y1v1zh",
+      "03hcawi8i54w691z67x9sxr0n",
+      "03hcawi8ian4cllx8ggph5jjf",
+      "03hcawi8ian4cllx8gl3s9722",
+      "03hcawi8ig0417ew7xw8bc9fk",
+      "03hcawi8ig0417ew7y90hy5jk",
+      "03hcawi8ilm6pwxzngx45dl4n",
+      "03hcawi8ilm6pwxznh42skh1e",
+      "03hcawi8iqyskkjuqmcuganuz",
+      "03hcawi8iqyskkjuqmw917nmj",
+      "03hcawi8iqyskkjuqn3dsyiao",
+      "03hcawi8iwixqnihq5l69d6o6",
+      "03hcawi8iwixqnihq5zwf9k36",
+      "03hcawi8iwixqnihq6ajx5fei",
+      "03hcawi8j218e5dkkjxg09h2f",
+      "03hcawi8j218e5dkkk8gq9ux0",
+      "03hcawi8j218e5dkkkgbipym7"
+    ],
+    "relationshipIds": [
+      "03hcawi8j7d7ize0frilbujwr",
+      "03hcawi8j7d7ize0frk2v1s4e",
+      "03hcawi8j7d7ize0frnbh4da9",
+      "03hcawi8j7d7ize0froju4lur",
+      "03hcawi8j7d7ize0frpzt68c5",
+      "03hcawi8jcvo0mzzhcf4y7q79",
+      "03hcawi8jcvo0mzzhchd40atx",
+      "03hcawi8jcvo0mzzhcjoxqh5o",
+      "03hcawi8jcvo0mzzhckulwgkj",
+      "03hcawi8jcvo0mzzhcnnjcfvq",
+      "03hcawi8jcvo0mzzhcoeufj5z",
+      "03hcawi8jcvo0mzzhcqdc2u6h",
+      "03hcawi8jcvo0mzzhcsvdvt11",
+      "03hcawi8jcvo0mzzhcu85fcmc",
+      "03hcawi8jcvo0mzzhcw2ck9pr",
+      "03hcawi8jcvo0mzzhcy57ttry",
+      "03hcawi8jcvo0mzzhd1k11bxx",
+      "03hcawi8jcvo0mzzhd1zov07v",
+      "03hcawi8jcvo0mzzhd5524shg",
+      "03hcawi8jcvo0mzzhd65bdmgr",
+      "03hcawi8jid7ju0xxk37abrsr",
+      "03hcawi8jid7ju0xxk4cwdwnw"
+    ],
+    "indexIds": [
+      "03hcawi8jid7ju0xxk8a37qu4",
+      "03hcawi8jid7ju0xxkds8elzm",
+      "03hcawi8jid7ju0xxkjqo53yq"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "03hcawi8hu4fi9swbu4cdf8xa": {
+        "id": "03hcawi8hu4fi9swbu4cdf8xa",
+        "name": "Departamento",
+        "columnIds": [
+          "03hcawi8hu4fi9swbu7inawif",
+          "03hcawi8hu4fi9swbu8alex03"
+        ],
+        "ui": {
+          "x": 858.4842,
+          "y": 431.0417
+        }
+      },
+      "03hcawi8hzn408gdujug0rndm": {
+        "id": "03hcawi8hzn408gdujug0rndm",
+        "name": "Provincia",
+        "columnIds": [
+          "03hcawi8hzn408gdujwc09j7z",
+          "03hcawi8hzn408gdujy39hh47",
+          "03hcawi8hzn408gduk19aoqtb"
+        ],
+        "ui": {
+          "x": 856.9651,
+          "y": 609.106
+        }
+      },
+      "03hcawi8hzn408gduk1y1v1zh": {
+        "id": "03hcawi8hzn408gduk1y1v1zh",
+        "name": "Distrito",
+        "columnIds": [
+          "03hcawi8hzn408gduk54vykiz",
+          "03hcawi8hzn408gduk62id05c",
+          "03hcawi8hzn408gduk8nb15ul",
+          "03hcawi8i54w691z67v6ugtf7"
+        ],
+        "ui": {
+          "x": 1306.1544,
+          "y": 598.1723
+        }
+      },
+      "03hcawi8i54w691z67x9sxr0n": {
+        "id": "03hcawi8i54w691z67x9sxr0n",
+        "name": "IndicadorSeguridad",
+        "columnIds": [
+          "03hcawi8i54w691z67z9yu2jc",
+          "03hcawi8i54w691z681025nv9",
+          "03hcawi8i54w691z682zpcrlm",
+          "03hcawi8ian4cllx8gaj0kzsz",
+          "03hcawi8ian4cllx8gbd5f9mw",
+          "03hcawi8ian4cllx8gdmlrmfg"
+        ],
+        "ui": {
+          "x": 1231.8977,
+          "y": 281.7238
+        }
+      },
+      "03hcawi8ian4cllx8ggph5jjf": {
+        "id": "03hcawi8ian4cllx8ggph5jjf",
+        "name": "TipoServicio",
+        "columnIds": [
+          "03hcawi8ian4cllx8giubzxfd",
+          "03hcawi8ian4cllx8gjvy8ab8"
+        ],
+        "ui": {
+          "x": 1434.9646,
+          "y": 28.1062
+        }
+      },
+      "03hcawi8ian4cllx8gl3s9722": {
+        "id": "03hcawi8ian4cllx8gl3s9722",
+        "name": "ServicioEsencial",
+        "columnIds": [
+          "03hcawi8ian4cllx8gopnbqk0",
+          "03hcawi8ian4cllx8gqht9he7",
+          "03hcawi8ian4cllx8gr9f7pj4",
+          "03hcawi8ian4cllx8gug6v77o",
+          "03hcawi8ian4cllx8gvji6tt7"
+        ],
+        "ui": {
+          "x": 1750.5632,
+          "y": 105.1721
+        }
+      },
+      "03hcawi8ig0417ew7xw8bc9fk": {
+        "id": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "EmpresaDesarrolladora",
+        "columnIds": [
+          "03hcawi8ig0417ew7xypxdz3i",
+          "03hcawi8ig0417ew7xzm7xfkj",
+          "03hcawi8ig0417ew7y1fvo8v9",
+          "03hcawi8ig0417ew7y3xi44yn",
+          "03hcawi8ig0417ew7y5dxa52p",
+          "03hcawi8ig0417ew7y82lkdfw"
+        ],
+        "ui": {
+          "x": 1306.3447,
+          "y": 843.8274
+        }
+      },
+      "03hcawi8ig0417ew7y90hy5jk": {
+        "id": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "ProyectoHabitacional",
+        "columnIds": [
+          "03hcawi8ig0417ew7ycb3wua3",
+          "03hcawi8ig0417ew7yd09t8l0",
+          "03hcawi8ig0417ew7yfyb38ko",
+          "03hcawi8ig0417ew7yh1ewpiy",
+          "03hcawi8ig0417ew7yilxbuib",
+          "03hcawi8ig0417ew7ykiiuy4q",
+          "03hcawi8ilm6pwxzngiqfo0lt",
+          "03hcawi8ilm6pwxznglx1ryqg",
+          "03hcawi8ilm6pwxzngnhw2otj",
+          "03hcawi8ilm6pwxzngpgbihc9",
+          "03hcawi8ilm6pwxzngrafyj8l",
+          "03hcawi8ilm6pwxzngshyssgq",
+          "03hcawi8ilm6pwxzngvr0wsie"
+        ],
+        "ui": {
+          "x": 1895.25,
+          "y": 534
+        }
+      },
+      "03hcawi8ilm6pwxzngx45dl4n": {
+        "id": "03hcawi8ilm6pwxzngx45dl4n",
+        "name": "ProyectoServicio",
+        "columnIds": [
+          "03hcawi8ilm6pwxzngz4i2lgd",
+          "03hcawi8ilm6pwxznh1et1j8t",
+          "03hcawi8ilm6pwxznh2q5hcjw"
+        ],
+        "ui": {
+          "x": 2236.5162,
+          "y": 239.5184
+        }
+      },
+      "03hcawi8ilm6pwxznh42skh1e": {
+        "id": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "OpcionMovilidad",
+        "columnIds": [
+          "03hcawi8iqyskkjuqlzk1uesp",
+          "03hcawi8iqyskkjuqm2br5ar2",
+          "03hcawi8iqyskkjuqm4fwdizu",
+          "03hcawi8iqyskkjuqm5k7nqie",
+          "03hcawi8iqyskkjuqm7fjx16l",
+          "03hcawi8iqyskkjuqm9f1gn22",
+          "03hcawi8iqyskkjuqmb6qp2u7"
+        ],
+        "ui": {
+          "x": 2526.1723,
+          "y": 357.7241
+        }
+      },
+      "03hcawi8iqyskkjuqmcuganuz": {
+        "id": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "Subsidio",
+        "columnIds": [
+          "03hcawi8iqyskkjuqmg2a5yri",
+          "03hcawi8iqyskkjuqmhhnfkj8",
+          "03hcawi8iqyskkjuqmiu87370",
+          "03hcawi8iqyskkjuqmkxrpwra",
+          "03hcawi8iqyskkjuqmn0ly528",
+          "03hcawi8iqyskkjuqmos5vmoo",
+          "03hcawi8iqyskkjuqmqqhdv3x",
+          "03hcawi8iqyskkjuqmswtet1m",
+          "03hcawi8iqyskkjuqmvub52c8"
+        ],
+        "ui": {
+          "x": 2933.3217,
+          "y": 591.8032
+        }
+      },
+      "03hcawi8iqyskkjuqmw917nmj": {
+        "id": "03hcawi8iqyskkjuqmw917nmj",
+        "name": "ProyectoSubsidio",
+        "columnIds": [
+          "03hcawi8iqyskkjuqmyssrwxs",
+          "03hcawi8iqyskkjuqn12gpr5j"
+        ],
+        "ui": {
+          "x": 2534.7937,
+          "y": 635.7244
+        }
+      },
+      "03hcawi8iqyskkjuqn3dsyiao": {
+        "id": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "Usuario",
+        "columnIds": [
+          "03hcawi8iqyskkjuqn5pc9ydi",
+          "03hcawi8iwixqnihq55p1784u",
+          "03hcawi8iwixqnihq57kbwbvy",
+          "03hcawi8iwixqnihq5azo5err",
+          "03hcawi8iwixqnihq5cxzy9tm",
+          "03hcawi8iwixqnihq5dwhlu2i",
+          "03hcawi8iwixqnihq5fja3qzz",
+          "03hcawi8iwixqnihq5i2sh3dc",
+          "03hcawi8iwixqnihq5k3xto8y"
+        ],
+        "ui": {
+          "x": 2157.6559,
+          "y": 1284.0329
+        }
+      },
+      "03hcawi8iwixqnihq5l69d6o6": {
+        "id": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "PerfilFinanciero",
+        "columnIds": [
+          "03hcawi8iwixqnihq5nhecmh4",
+          "03hcawi8iwixqnihq5qukjydq",
+          "03hcawi8iwixqnihq5rxsno5d",
+          "03hcawi8iwixqnihq5sxycg20",
+          "03hcawi8iwixqnihq5w57ry3g",
+          "03hcawi8iwixqnihq5wyjgxr0"
+        ],
+        "ui": {
+          "x": 2626.7242,
+          "y": 1244.0699
+        }
+      },
+      "03hcawi8iwixqnihq5zwf9k36": {
+        "id": "03hcawi8iwixqnihq5zwf9k36",
+        "name": "EvaluacionSubsidio",
+        "columnIds": [
+          "03hcawi8iwixqnihq61ngxn7q",
+          "03hcawi8iwixqnihq62zz2pfc",
+          "03hcawi8iwixqnihq66evem2h",
+          "03hcawi8iwixqnihq68l9q56c"
+        ],
+        "ui": {
+          "x": 2865.8284,
+          "y": 1036.8962
+        }
+      },
+      "03hcawi8iwixqnihq6ajx5fei": {
+        "id": "03hcawi8iwixqnihq6ajx5fei",
+        "name": "ComparacionViabilidad",
+        "columnIds": [
+          "03hcawi8iwixqnihq6aoaihy9",
+          "03hcawi8iwixqnihq6da6g1mb",
+          "03hcawi8iwixqnihq6g0m1gmn",
+          "03hcawi8iwixqnihq6icjap09"
+        ],
+        "ui": {
+          "x": 2297.5383,
+          "y": 978.6974
+        }
+      },
+      "03hcawi8j218e5dkkjxg09h2f": {
+        "id": "03hcawi8j218e5dkkjxg09h2f",
+        "name": "DetalleComparacion",
+        "columnIds": [
+          "03hcawi8j218e5dkkk0bckts4",
+          "03hcawi8j218e5dkkk1gk9p4b",
+          "03hcawi8j218e5dkkk45o2zhn",
+          "03hcawi8j218e5dkkk5ew60l4"
+        ],
+        "ui": {
+          "x": 2574.4482,
+          "y": 802.3455
+        }
+      },
+      "03hcawi8j218e5dkkk8gq9ux0": {
+        "id": "03hcawi8j218e5dkkk8gq9ux0",
+        "name": "Favorito",
+        "columnIds": [
+          "03hcawi8j218e5dkkk91wnr0b",
+          "03hcawi8j218e5dkkkcg64gjo",
+          "03hcawi8j218e5dkkkcpijxw1"
+        ],
+        "ui": {
+          "x": 1927.8979,
+          "y": 1075.5874
+        }
+      },
+      "03hcawi8j218e5dkkkgbipym7": {
+        "id": "03hcawi8j218e5dkkkgbipym7",
+        "name": "Lead",
+        "columnIds": [
+          "03hcawi8j218e5dkkkhqh4s0v",
+          "03hcawi8j218e5dkkkjo0pn9p",
+          "03hcawi8j218e5dkkklqtzzzr",
+          "03hcawi8j218e5dkkknk6pc9p",
+          "03hcawi8j218e5dkkkpjo428g",
+          "03hcawi8j218e5dkkkqjfpw7u"
+        ],
+        "ui": {
+          "x": 1433.0692,
+          "y": 1125.6553
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "03hcawi8hu4fi9swbu7inawif": {
+        "id": "03hcawi8hu4fi9swbu7inawif",
+        "tableId": "03hcawi8hu4fi9swbu4cdf8xa",
+        "name": "id_departamento",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8hu4fi9swbu8alex03": {
+        "id": "03hcawi8hu4fi9swbu8alex03",
+        "tableId": "03hcawi8hu4fi9swbu4cdf8xa",
+        "name": "nombre",
+        "dataType": "VARCHAR(80)",
+        "options": 12
+      },
+      "03hcawi8hzn408gdujwc09j7z": {
+        "id": "03hcawi8hzn408gdujwc09j7z",
+        "tableId": "03hcawi8hzn408gdujug0rndm",
+        "name": "id_provincia",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8hzn408gdujy39hh47": {
+        "id": "03hcawi8hzn408gdujy39hh47",
+        "tableId": "03hcawi8hzn408gdujug0rndm",
+        "name": "id_departamento",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8hzn408gduk19aoqtb": {
+        "id": "03hcawi8hzn408gduk19aoqtb",
+        "tableId": "03hcawi8hzn408gdujug0rndm",
+        "name": "nombre",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "03hcawi8hzn408gduk54vykiz": {
+        "id": "03hcawi8hzn408gduk54vykiz",
+        "tableId": "03hcawi8hzn408gduk1y1v1zh",
+        "name": "id_distrito",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8hzn408gduk62id05c": {
+        "id": "03hcawi8hzn408gduk62id05c",
+        "tableId": "03hcawi8hzn408gduk1y1v1zh",
+        "name": "id_provincia",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8hzn408gduk8nb15ul": {
+        "id": "03hcawi8hzn408gduk8nb15ul",
+        "tableId": "03hcawi8hzn408gduk1y1v1zh",
+        "name": "nombre",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "03hcawi8i54w691z67v6ugtf7": {
+        "id": "03hcawi8i54w691z67v6ugtf7",
+        "tableId": "03hcawi8hzn408gduk1y1v1zh",
+        "name": "zona_urbana",
+        "dataType": "VARCHAR(50)",
+        "options": 0
+      },
+      "03hcawi8i54w691z67z9yu2jc": {
+        "id": "03hcawi8i54w691z67z9yu2jc",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "id_indicador",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8i54w691z681025nv9": {
+        "id": "03hcawi8i54w691z681025nv9",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "id_distrito",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8i54w691z682zpcrlm": {
+        "id": "03hcawi8i54w691z682zpcrlm",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "tasa_victimizacion",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gaj0kzsz": {
+        "id": "03hcawi8ian4cllx8gaj0kzsz",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "percepcion_inseguridad",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gbd5f9mw": {
+        "id": "03hcawi8ian4cllx8gbd5f9mw",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "periodo_medicion",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gdmlrmfg": {
+        "id": "03hcawi8ian4cllx8gdmlrmfg",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "name": "fuente",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8giubzxfd": {
+        "id": "03hcawi8ian4cllx8giubzxfd",
+        "tableId": "03hcawi8ian4cllx8ggph5jjf",
+        "name": "id_tipo_servicio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ian4cllx8gjvy8ab8": {
+        "id": "03hcawi8ian4cllx8gjvy8ab8",
+        "tableId": "03hcawi8ian4cllx8ggph5jjf",
+        "name": "nombre",
+        "dataType": "VARCHAR(50)",
+        "options": 12
+      },
+      "03hcawi8ian4cllx8gopnbqk0": {
+        "id": "03hcawi8ian4cllx8gopnbqk0",
+        "tableId": "03hcawi8ian4cllx8gl3s9722",
+        "name": "id_servicio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ian4cllx8gqht9he7": {
+        "id": "03hcawi8ian4cllx8gqht9he7",
+        "tableId": "03hcawi8ian4cllx8gl3s9722",
+        "name": "id_tipo_servicio",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gr9f7pj4": {
+        "id": "03hcawi8ian4cllx8gr9f7pj4",
+        "tableId": "03hcawi8ian4cllx8gl3s9722",
+        "name": "id_distrito",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gug6v77o": {
+        "id": "03hcawi8ian4cllx8gug6v77o",
+        "tableId": "03hcawi8ian4cllx8gl3s9722",
+        "name": "nombre_servicio",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "03hcawi8ian4cllx8gvji6tt7": {
+        "id": "03hcawi8ian4cllx8gvji6tt7",
+        "tableId": "03hcawi8ian4cllx8gl3s9722",
+        "name": "direccion",
+        "dataType": "VARCHAR(200)",
+        "options": 0
+      },
+      "03hcawi8ig0417ew7xypxdz3i": {
+        "id": "03hcawi8ig0417ew7xypxdz3i",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "id_empresa",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ig0417ew7xzm7xfkj": {
+        "id": "03hcawi8ig0417ew7xzm7xfkj",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "razon_social",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7y1fvo8v9": {
+        "id": "03hcawi8ig0417ew7y1fvo8v9",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "ruc",
+        "dataType": "CHAR(11)",
+        "options": 12
+      },
+      "03hcawi8ig0417ew7y3xi44yn": {
+        "id": "03hcawi8ig0417ew7y3xi44yn",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "telefono_contacto",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7y5dxa52p": {
+        "id": "03hcawi8ig0417ew7y5dxa52p",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "correo_contacto",
+        "dataType": "VARCHAR(100)",
+        "options": 12
+      },
+      "03hcawi8ig0417ew7y82lkdfw": {
+        "id": "03hcawi8ig0417ew7y82lkdfw",
+        "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+        "name": "sitio_web",
+        "dataType": "VARCHAR(150)",
+        "options": 0
+      },
+      "03hcawi8ig0417ew7ycb3wua3": {
+        "id": "03hcawi8ig0417ew7ycb3wua3",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ig0417ew7yd09t8l0": {
+        "id": "03hcawi8ig0417ew7yd09t8l0",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "id_empresa",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7yfyb38ko": {
+        "id": "03hcawi8ig0417ew7yfyb38ko",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "id_distrito",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7yh1ewpiy": {
+        "id": "03hcawi8ig0417ew7yh1ewpiy",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "nombre_proyecto",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7yilxbuib": {
+        "id": "03hcawi8ig0417ew7yilxbuib",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "direccion",
+        "dataType": "VARCHAR(200)",
+        "options": 8
+      },
+      "03hcawi8ig0417ew7ykiiuy4q": {
+        "id": "03hcawi8ig0417ew7ykiiuy4q",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "latitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngiqfo0lt": {
+        "id": "03hcawi8ilm6pwxzngiqfo0lt",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "longitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxznglx1ryqg": {
+        "id": "03hcawi8ilm6pwxznglx1ryqg",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "tipo_vivienda",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngnhw2otj": {
+        "id": "03hcawi8ilm6pwxzngnhw2otj",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "precio_base",
+        "dataType": "DECIMAL(12,2)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngpgbihc9": {
+        "id": "03hcawi8ilm6pwxzngpgbihc9",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "gasto_mantenimiento",
+        "dataType": "DECIMAL(8,2)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngrafyj8l": {
+        "id": "03hcawi8ilm6pwxzngrafyj8l",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "metraje",
+        "dataType": "DECIMAL(6,2)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngshyssgq": {
+        "id": "03hcawi8ilm6pwxzngshyssgq",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "estado_comercial",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngvr0wsie": {
+        "id": "03hcawi8ilm6pwxzngvr0wsie",
+        "tableId": "03hcawi8ig0417ew7y90hy5jk",
+        "name": "fecha_publicacion",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "03hcawi8ilm6pwxzngz4i2lgd": {
+        "id": "03hcawi8ilm6pwxzngz4i2lgd",
+        "tableId": "03hcawi8ilm6pwxzngx45dl4n",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ilm6pwxznh1et1j8t": {
+        "id": "03hcawi8ilm6pwxznh1et1j8t",
+        "tableId": "03hcawi8ilm6pwxzngx45dl4n",
+        "name": "id_servicio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8ilm6pwxznh2q5hcjw": {
+        "id": "03hcawi8ilm6pwxznh2q5hcjw",
+        "tableId": "03hcawi8ilm6pwxzngx45dl4n",
+        "name": "distancia_km",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqlzk1uesp": {
+        "id": "03hcawi8iqyskkjuqlzk1uesp",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "id_movilidad",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iqyskkjuqm2br5ar2": {
+        "id": "03hcawi8iqyskkjuqm2br5ar2",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqm4fwdizu": {
+        "id": "03hcawi8iqyskkjuqm4fwdizu",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "medio_transporte",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqm5k7nqie": {
+        "id": "03hcawi8iqyskkjuqm5k7nqie",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "destino_referencia",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqm7fjx16l": {
+        "id": "03hcawi8iqyskkjuqm7fjx16l",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "tiempo_estimado",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqm9f1gn22": {
+        "id": "03hcawi8iqyskkjuqm9f1gn22",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "costo_estimado",
+        "dataType": "DECIMAL(6,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmb6qp2u7": {
+        "id": "03hcawi8iqyskkjuqmb6qp2u7",
+        "tableId": "03hcawi8ilm6pwxznh42skh1e",
+        "name": "distancia_km",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmg2a5yri": {
+        "id": "03hcawi8iqyskkjuqmg2a5yri",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "id_subsidio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iqyskkjuqmhhnfkj8": {
+        "id": "03hcawi8iqyskkjuqmhhnfkj8",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "nombre_subsidio",
+        "dataType": "VARCHAR(100)",
+        "options": 12
+      },
+      "03hcawi8iqyskkjuqmiu87370": {
+        "id": "03hcawi8iqyskkjuqmiu87370",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "entidad_otorgante",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmkxrpwra": {
+        "id": "03hcawi8iqyskkjuqmkxrpwra",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "monto_maximo",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmn0ly528": {
+        "id": "03hcawi8iqyskkjuqmn0ly528",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "ingreso_max",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmos5vmoo": {
+        "id": "03hcawi8iqyskkjuqmos5vmoo",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "ahorro_min",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmqqhdv3x": {
+        "id": "03hcawi8iqyskkjuqmqqhdv3x",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "precio_vivienda",
+        "dataType": "DECIMAL(12,2)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmswtet1m": {
+        "id": "03hcawi8iqyskkjuqmswtet1m",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "descripcion_requisitos",
+        "dataType": "VARCHAR(500)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmvub52c8": {
+        "id": "03hcawi8iqyskkjuqmvub52c8",
+        "tableId": "03hcawi8iqyskkjuqmcuganuz",
+        "name": "vigente",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "03hcawi8iqyskkjuqmyssrwxs": {
+        "id": "03hcawi8iqyskkjuqmyssrwxs",
+        "tableId": "03hcawi8iqyskkjuqmw917nmj",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iqyskkjuqn12gpr5j": {
+        "id": "03hcawi8iqyskkjuqn12gpr5j",
+        "tableId": "03hcawi8iqyskkjuqmw917nmj",
+        "name": "id_subsidio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iqyskkjuqn5pc9ydi": {
+        "id": "03hcawi8iqyskkjuqn5pc9ydi",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iwixqnihq55p1784u": {
+        "id": "03hcawi8iwixqnihq55p1784u",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "nombre",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq57kbwbvy": {
+        "id": "03hcawi8iwixqnihq57kbwbvy",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "apellido",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5azo5err": {
+        "id": "03hcawi8iwixqnihq5azo5err",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "correo",
+        "dataType": "VARCHAR(100)",
+        "options": 12
+      },
+      "03hcawi8iwixqnihq5cxzy9tm": {
+        "id": "03hcawi8iwixqnihq5cxzy9tm",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "contrasena_hash",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5dwhlu2i": {
+        "id": "03hcawi8iwixqnihq5dwhlu2i",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "telefono",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5fja3qzz": {
+        "id": "03hcawi8iwixqnihq5fja3qzz",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "fecha_nacimiento",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5i2sh3dc": {
+        "id": "03hcawi8iwixqnihq5i2sh3dc",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "sector_socioeconomico",
+        "dataType": "CHAR(1)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5k3xto8y": {
+        "id": "03hcawi8iwixqnihq5k3xto8y",
+        "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+        "name": "fecha_registro",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5nhecmh4": {
+        "id": "03hcawi8iwixqnihq5nhecmh4",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "id_perfil",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iwixqnihq5qukjydq": {
+        "id": "03hcawi8iwixqnihq5qukjydq",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "03hcawi8iwixqnihq5rxsno5d": {
+        "id": "03hcawi8iwixqnihq5rxsno5d",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "ingreso_mensual",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5sxycg20": {
+        "id": "03hcawi8iwixqnihq5sxycg20",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "ahorro_disponible",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5w57ry3g": {
+        "id": "03hcawi8iwixqnihq5w57ry3g",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "capacidad_endeudamiento",
+        "dataType": "DECIMAL(12,2)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq5wyjgxr0": {
+        "id": "03hcawi8iwixqnihq5wyjgxr0",
+        "tableId": "03hcawi8iwixqnihq5l69d6o6",
+        "name": "fecha_actualizacion",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq61ngxn7q": {
+        "id": "03hcawi8iwixqnihq61ngxn7q",
+        "tableId": "03hcawi8iwixqnihq5zwf9k36",
+        "name": "id_perfil",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iwixqnihq62zz2pfc": {
+        "id": "03hcawi8iwixqnihq62zz2pfc",
+        "tableId": "03hcawi8iwixqnihq5zwf9k36",
+        "name": "id_subsidio",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iwixqnihq66evem2h": {
+        "id": "03hcawi8iwixqnihq66evem2h",
+        "tableId": "03hcawi8iwixqnihq5zwf9k36",
+        "name": "es_elegible",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq68l9q56c": {
+        "id": "03hcawi8iwixqnihq68l9q56c",
+        "tableId": "03hcawi8iwixqnihq5zwf9k36",
+        "name": "fecha_evaluacion",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq6aoaihy9": {
+        "id": "03hcawi8iwixqnihq6aoaihy9",
+        "tableId": "03hcawi8iwixqnihq6ajx5fei",
+        "name": "id_comparacion",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8iwixqnihq6da6g1mb": {
+        "id": "03hcawi8iwixqnihq6da6g1mb",
+        "tableId": "03hcawi8iwixqnihq6ajx5fei",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq6g0m1gmn": {
+        "id": "03hcawi8iwixqnihq6g0m1gmn",
+        "tableId": "03hcawi8iwixqnihq6ajx5fei",
+        "name": "fecha_comparacion",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "03hcawi8iwixqnihq6icjap09": {
+        "id": "03hcawi8iwixqnihq6icjap09",
+        "tableId": "03hcawi8iwixqnihq6ajx5fei",
+        "name": "resultado_resumen",
+        "dataType": "VARCHAR(500)",
+        "options": 0
+      },
+      "03hcawi8j218e5dkkk0bckts4": {
+        "id": "03hcawi8j218e5dkkk0bckts4",
+        "tableId": "03hcawi8j218e5dkkjxg09h2f",
+        "name": "id_comparacion",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8j218e5dkkk1gk9p4b": {
+        "id": "03hcawi8j218e5dkkk1gk9p4b",
+        "tableId": "03hcawi8j218e5dkkjxg09h2f",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8j218e5dkkk45o2zhn": {
+        "id": "03hcawi8j218e5dkkk45o2zhn",
+        "tableId": "03hcawi8j218e5dkkjxg09h2f",
+        "name": "costo_mensual",
+        "dataType": "DECIMAL(10,2)",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkk5ew60l4": {
+        "id": "03hcawi8j218e5dkkk5ew60l4",
+        "tableId": "03hcawi8j218e5dkkjxg09h2f",
+        "name": "puntaje_viabilidad",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkk91wnr0b": {
+        "id": "03hcawi8j218e5dkkk91wnr0b",
+        "tableId": "03hcawi8j218e5dkkk8gq9ux0",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8j218e5dkkkcg64gjo": {
+        "id": "03hcawi8j218e5dkkkcg64gjo",
+        "tableId": "03hcawi8j218e5dkkk8gq9ux0",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8j218e5dkkkcpijxw1": {
+        "id": "03hcawi8j218e5dkkkcpijxw1",
+        "tableId": "03hcawi8j218e5dkkk8gq9ux0",
+        "name": "fecha_guardado",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkkhqh4s0v": {
+        "id": "03hcawi8j218e5dkkkhqh4s0v",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "id_lead",
+        "dataType": "INT",
+        "options": 10
+      },
+      "03hcawi8j218e5dkkkjo0pn9p": {
+        "id": "03hcawi8j218e5dkkkjo0pn9p",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkklqtzzzr": {
+        "id": "03hcawi8j218e5dkkklqtzzzr",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "id_proyecto",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkknk6pc9p": {
+        "id": "03hcawi8j218e5dkkknk6pc9p",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "fecha_generacion",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkkpjo428g": {
+        "id": "03hcawi8j218e5dkkkpjo428g",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "estado_contacto",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hcawi8j218e5dkkkqjfpw7u": {
+        "id": "03hcawi8j218e5dkkkqjfpw7u",
+        "tableId": "03hcawi8j218e5dkkkgbipym7",
+        "name": "canal_origen",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "03hcawi8j7d7ize0frilbujwr": {
+        "id": "03hcawi8j7d7ize0frilbujwr",
+        "relationshipType": 16,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8hu4fi9swbu4cdf8xa",
+          "columnIds": [
+            "03hcawi8hu4fi9swbu7inawif"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8hzn408gdujug0rndm",
+          "columnIds": [
+            "03hcawi8hzn408gdujy39hh47"
+          ]
+        }
+      },
+      "03hcawi8j7d7ize0frk2v1s4e": {
+        "id": "03hcawi8j7d7ize0frk2v1s4e",
+        "relationshipType": 16,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8hzn408gdujug0rndm",
+          "columnIds": [
+            "03hcawi8hzn408gdujwc09j7z"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8hzn408gduk1y1v1zh",
+          "columnIds": [
+            "03hcawi8hzn408gduk62id05c"
+          ]
+        }
+      },
+      "03hcawi8j7d7ize0frnbh4da9": {
+        "id": "03hcawi8j7d7ize0frnbh4da9",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8hzn408gduk1y1v1zh",
+          "columnIds": [
+            "03hcawi8hzn408gduk54vykiz"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8i54w691z67x9sxr0n",
+          "columnIds": [
+            "03hcawi8i54w691z681025nv9"
+          ]
+        }
+      },
+      "03hcawi8j7d7ize0froju4lur": {
+        "id": "03hcawi8j7d7ize0froju4lur",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ian4cllx8ggph5jjf",
+          "columnIds": [
+            "03hcawi8ian4cllx8giubzxfd"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ian4cllx8gl3s9722",
+          "columnIds": [
+            "03hcawi8ian4cllx8gqht9he7"
+          ]
+        }
+      },
+      "03hcawi8j7d7ize0frpzt68c5": {
+        "id": "03hcawi8j7d7ize0frpzt68c5",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8hzn408gduk1y1v1zh",
+          "columnIds": [
+            "03hcawi8hzn408gduk54vykiz"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ian4cllx8gl3s9722",
+          "columnIds": [
+            "03hcawi8ian4cllx8gr9f7pj4"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcf4y7q79": {
+        "id": "03hcawi8jcvo0mzzhcf4y7q79",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7xw8bc9fk",
+          "columnIds": [
+            "03hcawi8ig0417ew7xypxdz3i"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7yd09t8l0"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhchd40atx": {
+        "id": "03hcawi8jcvo0mzzhchd40atx",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8hzn408gduk1y1v1zh",
+          "columnIds": [
+            "03hcawi8hzn408gduk54vykiz"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7yfyb38ko"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcjoxqh5o": {
+        "id": "03hcawi8jcvo0mzzhcjoxqh5o",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ilm6pwxzngx45dl4n",
+          "columnIds": [
+            "03hcawi8ilm6pwxzngz4i2lgd"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhckulwgkj": {
+        "id": "03hcawi8jcvo0mzzhckulwgkj",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ian4cllx8gl3s9722",
+          "columnIds": [
+            "03hcawi8ian4cllx8gopnbqk0"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ilm6pwxzngx45dl4n",
+          "columnIds": [
+            "03hcawi8ilm6pwxznh1et1j8t"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcnnjcfvq": {
+        "id": "03hcawi8jcvo0mzzhcnnjcfvq",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8ilm6pwxznh42skh1e",
+          "columnIds": [
+            "03hcawi8iqyskkjuqm2br5ar2"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcoeufj5z": {
+        "id": "03hcawi8jcvo0mzzhcoeufj5z",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iqyskkjuqmw917nmj",
+          "columnIds": [
+            "03hcawi8iqyskkjuqmyssrwxs"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcqdc2u6h": {
+        "id": "03hcawi8jcvo0mzzhcqdc2u6h",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqmcuganuz",
+          "columnIds": [
+            "03hcawi8iqyskkjuqmg2a5yri"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iqyskkjuqmw917nmj",
+          "columnIds": [
+            "03hcawi8iqyskkjuqn12gpr5j"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcsvdvt11": {
+        "id": "03hcawi8jcvo0mzzhcsvdvt11",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+          "columnIds": [
+            "03hcawi8iqyskkjuqn5pc9ydi"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iwixqnihq5l69d6o6",
+          "columnIds": [
+            "03hcawi8iwixqnihq5qukjydq"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcu85fcmc": {
+        "id": "03hcawi8jcvo0mzzhcu85fcmc",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iwixqnihq5l69d6o6",
+          "columnIds": [
+            "03hcawi8iwixqnihq5nhecmh4"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iwixqnihq5zwf9k36",
+          "columnIds": [
+            "03hcawi8iwixqnihq61ngxn7q"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcw2ck9pr": {
+        "id": "03hcawi8jcvo0mzzhcw2ck9pr",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqmcuganuz",
+          "columnIds": [
+            "03hcawi8iqyskkjuqmg2a5yri"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iwixqnihq5zwf9k36",
+          "columnIds": [
+            "03hcawi8iwixqnihq62zz2pfc"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhcy57ttry": {
+        "id": "03hcawi8jcvo0mzzhcy57ttry",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+          "columnIds": [
+            "03hcawi8iqyskkjuqn5pc9ydi"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8iwixqnihq6ajx5fei",
+          "columnIds": [
+            "03hcawi8iwixqnihq6da6g1mb"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhd1k11bxx": {
+        "id": "03hcawi8jcvo0mzzhd1k11bxx",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iwixqnihq6ajx5fei",
+          "columnIds": [
+            "03hcawi8iwixqnihq6aoaihy9"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkjxg09h2f",
+          "columnIds": [
+            "03hcawi8j218e5dkkk0bckts4"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhd1zov07v": {
+        "id": "03hcawi8jcvo0mzzhd1zov07v",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkjxg09h2f",
+          "columnIds": [
+            "03hcawi8j218e5dkkk1gk9p4b"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhd5524shg": {
+        "id": "03hcawi8jcvo0mzzhd5524shg",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+          "columnIds": [
+            "03hcawi8iqyskkjuqn5pc9ydi"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkk8gq9ux0",
+          "columnIds": [
+            "03hcawi8j218e5dkkk91wnr0b"
+          ]
+        }
+      },
+      "03hcawi8jcvo0mzzhd65bdmgr": {
+        "id": "03hcawi8jcvo0mzzhd65bdmgr",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkk8gq9ux0",
+          "columnIds": [
+            "03hcawi8j218e5dkkkcg64gjo"
+          ]
+        }
+      },
+      "03hcawi8jid7ju0xxk37abrsr": {
+        "id": "03hcawi8jid7ju0xxk37abrsr",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8iqyskkjuqn3dsyiao",
+          "columnIds": [
+            "03hcawi8iqyskkjuqn5pc9ydi"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkkgbipym7",
+          "columnIds": [
+            "03hcawi8j218e5dkkkjo0pn9p"
+          ]
+        }
+      },
+      "03hcawi8jid7ju0xxk4cwdwnw": {
+        "id": "03hcawi8jid7ju0xxk4cwdwnw",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "03hcawi8ig0417ew7y90hy5jk",
+          "columnIds": [
+            "03hcawi8ig0417ew7ycb3wua3"
+          ]
+        },
+        "end": {
+          "tableId": "03hcawi8j218e5dkkkgbipym7",
+          "columnIds": [
+            "03hcawi8j218e5dkkklqtzzzr"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "03hcawi8jid7ju0xxk8a37qu4": {
+        "id": "03hcawi8jid7ju0xxk8a37qu4",
+        "name": "UQ_Provincia_dept_nombre",
+        "tableId": "03hcawi8hzn408gdujug0rndm",
+        "indexColumnIds": [
+          "03hcawi8jid7ju0xxk992ecqn",
+          "03hcawi8jid7ju0xxkc64bt46"
+        ],
+        "unique": true
+      },
+      "03hcawi8jid7ju0xxkds8elzm": {
+        "id": "03hcawi8jid7ju0xxkds8elzm",
+        "name": "UQ_Distrito_prov_nombre",
+        "tableId": "03hcawi8hzn408gduk1y1v1zh",
+        "indexColumnIds": [
+          "03hcawi8jid7ju0xxketzioi0",
+          "03hcawi8jid7ju0xxkhlr3kwn"
+        ],
+        "unique": true
+      },
+      "03hcawi8jid7ju0xxkjqo53yq": {
+        "id": "03hcawi8jid7ju0xxkjqo53yq",
+        "name": "UQ_IndicadorSeguridad_medicion",
+        "tableId": "03hcawi8i54w691z67x9sxr0n",
+        "indexColumnIds": [
+          "03hcawi8jid7ju0xxklb3g3m1",
+          "03hcawi8jid7ju0xxknl3s630",
+          "03hcawi8jid7ju0xxkopul0ti"
+        ],
+        "unique": true
+      }
+    },
+    "indexColumnEntities": {
+      "03hcawi8jid7ju0xxk992ecqn": {
+        "id": "03hcawi8jid7ju0xxk992ecqn",
+        "indexId": "03hcawi8jid7ju0xxk8a37qu4",
+        "columnId": "03hcawi8hzn408gdujy39hh47",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxkc64bt46": {
+        "id": "03hcawi8jid7ju0xxkc64bt46",
+        "indexId": "03hcawi8jid7ju0xxk8a37qu4",
+        "columnId": "03hcawi8hzn408gduk19aoqtb",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxketzioi0": {
+        "id": "03hcawi8jid7ju0xxketzioi0",
+        "indexId": "03hcawi8jid7ju0xxkds8elzm",
+        "columnId": "03hcawi8hzn408gduk62id05c",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxkhlr3kwn": {
+        "id": "03hcawi8jid7ju0xxkhlr3kwn",
+        "indexId": "03hcawi8jid7ju0xxkds8elzm",
+        "columnId": "03hcawi8hzn408gduk8nb15ul",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxklb3g3m1": {
+        "id": "03hcawi8jid7ju0xxklb3g3m1",
+        "indexId": "03hcawi8jid7ju0xxkjqo53yq",
+        "columnId": "03hcawi8i54w691z681025nv9",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxknl3s630": {
+        "id": "03hcawi8jid7ju0xxknl3s630",
+        "indexId": "03hcawi8jid7ju0xxkjqo53yq",
+        "columnId": "03hcawi8ian4cllx8gbd5f9mw",
+        "orderType": 1
+      },
+      "03hcawi8jid7ju0xxkopul0ti": {
+        "id": "03hcawi8jid7ju0xxkopul0ti",
+        "indexId": "03hcawi8jid7ju0xxkjqo53yq",
+        "columnId": "03hcawi8ian4cllx8gdmlrmfg",
+        "orderType": 1
+      }
+    }
+  }
+}
