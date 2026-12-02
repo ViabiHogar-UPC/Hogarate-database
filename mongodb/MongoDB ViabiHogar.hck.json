@@ -1,0 +1,1888 @@
+{
+  "modelName": "New Model",
+  "collections": [
+    {
+      "collectionName": "proyectos_habitacionales",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "7ad03f6c-d0cd-4a28-9631-3a7931c0ce02",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "nombre_proyecto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "19bae22b-ed07-4e4f-931b-9950d0d0796d",
+          "error": {}
+        },
+        {
+          "name": "preci_base",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "9a51f982-16be-43a2-802d-5be3fe314bf2",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "gasto_mantenimiento",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "42e9d80d-8522-433d-8105-848cf7bd5547",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "metraje",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "2e7a0e67-6f9f-4494-9adc-5d15f761b336",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "tipo_vivienda",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "7fcecda0-c143-49a2-b137-89520335b4f1",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "estado_comercial",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "5d184973-1782-4841-a982-2b636f205118",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "fecha_publicacion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "00aebacf-92ec-4b9a-833a-1583b39925bb"
+        },
+        {
+          "name": "ubicacion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_distrito",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "24345c1b-1146-4762-b7ad-75dbae28f60a",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "distrito",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "1f26d1e9-4a9a-4679-a5e3-f5424336ea94",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "provincia",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "c2bd1b7a-4eda-49f7-9be5-ea86f9d4c33f",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "departamento",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "ac20b52e-777c-48fd-a607-b514c7ff932c",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "zona_urbana",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "f77eb9db-d420-46a5-9df6-aee57ee68fbc",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "direccion",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "d655366a-24bc-45ce-865c-33e44ae9062d",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "latitud",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "e092831b-b968-4fee-8ea3-ab3e2ec92c4b",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "longitud",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "8eeec72d-91dc-486f-8935-3af69c117219",
+              "mode": "decimal128",
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "fafc1871-d72e-489c-abbc-91ea7a961e3c"
+        },
+        {
+          "name": "empresa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_empresa",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "6d267e63-0b3b-487c-a758-b33bb9f67d38",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "razon_social",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "52605042-7299-47c6-b350-c1887ab30c52",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "7ddf5f8f-342c-409f-a607-b864dad43f06"
+        },
+        {
+          "name": "seguridad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_indicador",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "62adc730-81f1-4a40-aed6-115fd3eba2db",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "tasa_victimizacion",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "3dc35551-b67a-45d3-a63e-e6972b70b233",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "percepcion_inseguridad",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "a3c7b494-c657-4f87-8c27-63f4630baa5c",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "periodo_medicion",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "0c169663-929c-4c77-a0c2-61abbf2441bf",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            },
+            {
+              "name": "fuente",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "9ca75129-9b12-474b-867c-381cde6bdc59",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "89bcae8b-607a-4937-9579-3ce8527da974"
+        },
+        {
+          "name": "servicios_cercanos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_servicio",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "2a48e77c-d86d-4550-8f34-d4750071c593",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "nombre_servicio",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "a4714a8a-dc63-4372-825a-a833c8a9c144",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "tipo_servicio",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "16ef83be-fd2e-4a6d-8bb4-367a0c17d659",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "distancia_km",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "253482cd-01c2-4c85-884b-a73b0baa0207",
+                  "mode": "decimal128",
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "88b3b622-87a2-411e-999b-1f2ef554f7c0",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "1346a57b-3d99-45ee-925e-42e7f5bfd9e9"
+        },
+        {
+          "name": "opciones_movilidad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_movilidad",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "e0224a89-632f-4581-85d2-525709d3bf77",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "medio_transporte",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  },
+                  "GUID": "31e2e181-1d9d-4e7f-a920-86cc4098b047"
+                },
+                {
+                  "name": "destino_referencia",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "fdfc6cd3-63e7-4897-a838-6c6983b4a60f",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "tiempo_estimado",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "fe264b0a-8f24-46c3-985d-35aaa3835cc2",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "costo_estimado",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "41109628-b5da-46c0-b29f-6726f6e30bea",
+                  "mode": "decimal128",
+                  "error": {}
+                },
+                {
+                  "name": "distancia_km",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "d990e9cd-6123-47d4-b488-aa5d89f31b70",
+                  "mode": "decimal128",
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "91ea245e-5346-46ef-9463-62a76ddd18a6",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "ca0132f7-f080-4882-a328-f7bf0ecbfcf2"
+        },
+        {
+          "name": "subsidios_aplicables",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_subsidio",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "f92dcf4c-7dad-40a7-84ef-86a1fe03e72a",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "nombre_subsidio",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "d6b54420-8707-44eb-b865-38818f28b166",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "monto_maximo",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "f7acf676-ff5c-48b2-8a3d-19df29df97df",
+                  "mode": "decimal128",
+                  "error": {}
+                },
+                {
+                  "name": "vigente",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "89a22e14-3b91-4f8c-9394-e838d3113a44",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "2b42373c-830c-4d0c-a581-2c5c37b16066",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "25976357-5d9d-4237-9001-3e454ad0683f"
+        },
+        {
+          "name": "popularidad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "total_favoritos",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "ea2c92e7-038c-44d9-8f3a-6437f97ecb43",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "total_comparaciones",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "0b23ad28-0131-451a-964c-81c560fda369",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "total_leads",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "a1370b75-488b-4b35-8b62-fbeef04fa795",
+              "mode": "integer32",
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "84d273c8-30e0-45f4-95a3-e991d51d075b"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "d8798ff5-c454-499f-968a-ad4a3db1a294"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "bc15d4a3-fade-41a3-9e28-ca9e76b6dda0",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "usuarios",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "e2592137-c4e9-4a42-97c4-ad9f4caadd5b",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "nombre",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "75099485-fee9-4eb6-a398-50bdc0fb317c",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "apellido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "0c9f37f1-a285-4bb2-9f39-2ed048de839a",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "contrasena_hash",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "60963b79-fc50-4198-9d31-25c93200e105",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "telefono",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "2b3e9a3f-f1b9-4760-abee-de1a3398ff8f",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "fecha_nacimiento",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "84a9517b-f803-4070-876d-7640ad2358fd"
+        },
+        {
+          "name": "sector_socioeconomico",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "c5c167ae-6701-426e-a43f-680e1b799f96",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "fecha_registro",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "8642af34-a20d-43fb-9276-a930331bcac0"
+        },
+        {
+          "name": "perfil_financiero",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_perfil",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "284a16e0-bffa-473c-886c-c559c442d4d7",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "ingreso_mensual",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "86fcfa03-7bf1-499b-9261-38145f1a96f8",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "ahorro_disponible",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "d09da1de-d76e-44a8-a56b-a7736076cbc3",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "capacidad_endeudamiento",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "eb1a1ec8-8ad8-48b5-bb5f-291291d3ac28",
+              "mode": "decimal128",
+              "error": {}
+            },
+            {
+              "name": "fecha_actualizacion",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {
+                "name": false,
+                "code": false
+              },
+              "GUID": "dca40d44-9a4d-496c-8ca9-e366149ae668"
+            },
+            {
+              "name": "evaluaciones_subsidios",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "id_subsidio",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "numeric",
+                      "GUID": "98f4e598-3b70-46fe-80bc-60f6b25e0308",
+                      "mode": "integer32",
+                      "error": {}
+                    },
+                    {
+                      "name": "nombre_subsidio",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "bfdf105c-28d9-40f7-8515-462cd4bed369",
+                      "error": {
+                        "name": false,
+                        "code": false
+                      }
+                    },
+                    {
+                      "name": "es_elegible",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "793a9ebd-29c7-4942-8abb-293790f2a54a",
+                      "error": {
+                        "name": false,
+                        "code": false
+                      }
+                    },
+                    {
+                      "name": "fecha_evaluacion",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "error": {
+                        "name": false,
+                        "code": false
+                      },
+                      "GUID": "dce8dc88-70dc-4baa-b0f0-00127cfaec52"
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "error": {},
+                  "GUID": "b4cceb8c-0c5c-42c5-805a-e42ad2690609",
+                  "arrayItem": true
+                }
+              ],
+              "additionalItems": true,
+              "error": {
+                "name": false,
+                "code": false
+              },
+              "GUID": "83fa562b-7758-4acb-a434-1a6eb3f99366"
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "c2289eed-799b-4abd-8280-3f00065e2ea5"
+        },
+        {
+          "name": "favoritos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_proyecto",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "fb2ecb42-3041-4df6-b4d6-7d9dc2c61d6e",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "nombre_proyecto",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "f272c14e-6d26-43a4-940b-d1e621ca6468",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "fecha_guardado",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "error": {
+                    "name": false,
+                    "code": false
+                  },
+                  "GUID": "1b673550-ab70-4adf-9c91-092772278c92"
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "47eb9c1b-cb3e-46c7-9879-a5367cd16b3b",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "33e0176d-6f1b-4bb9-b8e1-b84d42c23dfd"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "bc9ce782-c768-4739-80ba-d48ea3fc52bc"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "60930c45-8c2f-4808-b7a4-9795c4fd0907",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739"
+    },
+    {
+      "collectionName": "comparaciones_viabilidad",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "18fbe8f2-35c5-442e-9146-412e1047eebe",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "id_usuario",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "6883b574-d5b1-4526-b3f4-aa33bca4d3e7",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "fecha_comparacion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "3485d3c0-82ac-4f03-b348-03ff9ca1a53a"
+        },
+        {
+          "name": "resultado_resumen",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "45493442-ef3d-4c73-beee-26930f4b133d",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "proyectos_comparados",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_proyecto",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "ffa04307-cb98-4800-8a29-ee032df6fc1f",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "nombre_proyecto",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "b5cab69b-38c7-4727-b4df-b429095c6395",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "costo_mensual",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "0fd8ae6b-3309-4d93-ad4b-71d2fdccdbb5",
+                  "mode": "decimal128",
+                  "error": {}
+                },
+                {
+                  "name": "puntaje_viabilidad",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "be9ec15d-2072-45fe-a155-de5d80dc6e06",
+                  "mode": "decimal128",
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "8ae7b7f4-1212-44a3-8497-def3cb3a6d34",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "6b282b83-88a0-4178-9dee-044bcde5153e"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "9b7803cf-b70c-4029-9b84-46a36e0a68dd"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "91e9c346-7c01-4538-81f8-782649f3ea98",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "subsidios",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "bd0d2d41-bf83-4f98-a899-19dfdb2ca240",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "nombre_subsidio",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "20161661-56a9-47d8-bea4-0c6b40e4e1c5",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "entidad_otorgante",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "e8e461f8-8478-4dc6-a77e-7a2b0da1d141",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "monto_maximo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "4cb2f448-c3f7-4541-a49b-2678453390a6",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "ingreso_max",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "1d328d71-287d-4f89-95f7-69bffaa709e9",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "ahorro_min",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "243ddfc3-bf62-48cd-a0c3-7d977295c51a",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "precio_vivienda",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "9209dcdd-3507-4aaf-aee7-7ff0661a0624",
+          "mode": "decimal128",
+          "error": {}
+        },
+        {
+          "name": "descripcion_requisitos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "632501dd-8816-478d-81a0-891c9244532b",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "vigente",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "050a0e8a-96de-4833-ac55-3520de197dd7",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "7d244c7d-c36c-430a-a787-f22ec264bde7"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "e847db70-04b1-4491-b8a5-f8bf4c8f5400",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "distritos",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "d1745a5e-b778-40ce-9254-5c8a52a6a4bf",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "nombre",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "91b073b8-239a-462d-be28-c3d0c1b19574",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "zona_urbana",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "95370a7e-f22c-4564-997f-eb39c22e7164",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "provincia",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_provincia",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "7c5c404f-cb1f-4458-b167-360192275028",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "nombre",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "71c087a4-fbdc-4692-93e9-34cd39ba72ea",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "0713deb3-bd9f-4dde-8103-a8b1e98953ca"
+        },
+        {
+          "name": "departamento",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_departamento",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "79260b5a-cbce-4c2b-b6a9-0b241c4d1878",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "nombre",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "75d5bd11-13b4-4c54-ae1e-e16ae423004b",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "275bfeeb-18bf-463e-abce-507ae6167983"
+        },
+        {
+          "name": "indicadores_seguridad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "id_indicador",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "4a829bb5-3d61-414f-a8b7-a0dd57e2172e",
+                  "mode": "integer32",
+                  "error": {}
+                },
+                {
+                  "name": "tasa_victimizacion",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "dccbd197-9daf-48ad-8ed8-6cdfa4079cd0",
+                  "mode": "decimal128",
+                  "error": {}
+                },
+                {
+                  "name": "percepcion_inseguridad",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "62115642-e1aa-4ff0-a69d-770fe848a8ad",
+                  "mode": "decimal128",
+                  "error": {}
+                },
+                {
+                  "name": "periodo_medicion",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "19e057e8-8c34-4c88-bc4e-b936f31df46f",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                },
+                {
+                  "name": "fuente",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "e0b046a1-3586-475b-b953-62623154a527",
+                  "error": {
+                    "name": false,
+                    "code": false
+                  }
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "4852b73f-e7c2-499a-875b-d5fef45a3201",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "f290d5eb-f472-45b1-bc0d-dfe669d1208c"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "eef85708-2b73-426a-b133-986d4a9288a9"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "15f94988-399c-4d8d-a7d0-41a6b62d68f0",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "servicios_esenciales",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "7f21d8a6-364a-4391-a9dc-e51c34b0d68c",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "nombre_servicio",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "e7b3d8be-4a5d-4d68-901f-de32f9e9dff0",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "direccion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "78061d5f-962c-4b60-98a0-f059f3d0b804",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "id_distrito",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "f5100615-e905-4ec5-be59-5d768ba0754a",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "tipo_servicio",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "id_tipo_servicio",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "GUID": "b04420f8-46e9-406c-be69-8a7ee9ff3264",
+              "mode": "integer32",
+              "error": {}
+            },
+            {
+              "name": "nombre",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "a18e1a5b-21d3-432a-b49b-9022ff79a3bc",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "f1bae857-d47c-45fd-8a1f-5be73d9c564f"
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "0ce1e092-f71f-4821-ba0d-aa2ba804b26a"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "f5dd72c7-51ce-4bf8-90b8-4856fe59cc42",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "empresas_desarrolladoras",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "1923b2fa-fba0-4655-aaba-b05e0e9fe1b4",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "razon_social",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "888498c7-797a-4f42-ba3d-cf1379d47b80",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "ruc",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "2ac5c8c0-6f6d-42a7-bb57-e2078d20db11",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "telefono_contacto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "b4ea0f8a-684e-4009-8350-dfef135d3578",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "correo_contacto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "fda217fc-cec1-4586-8e45-194855f9da9f",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "sitio_web",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "b25aa7f1-c729-4338-a58b-8732a8fc3f3e",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "37367528-8891-4ff2-a857-28cec10fd9cc"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "5d0b196b-4a3f-4cc0-86e6-4cfdbfd575c0",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "leads",
+      "type": "object",
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "84f7e191-a097-4cd6-9619-c194976bbf93",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "id_usuario",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "4209baad-c480-4308-8c8b-c99c861893f0",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "id_proyecto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "a335fa9f-503e-4e3a-80ec-0566eae5bc26",
+          "mode": "integer32",
+          "error": {}
+        },
+        {
+          "name": "fecha_generacion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "error": {
+            "name": false,
+            "code": false
+          },
+          "GUID": "db5b6226-a224-4d16-9945-83278a83bcd8"
+        },
+        {
+          "name": "estado_contacto",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "467699b4-1779-45ec-8927-9349ed4490b3",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "canal_origen",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "2c072c79-0de8-4670-a9d6-0f9fcb87a57e",
+          "error": {
+            "name": false,
+            "code": false
+          }
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "37d737f9-3b74-4b45-8180-6aff2966fb8f"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "5c0688f4-6d6d-4bc6-b56a-8c7a6e387c9a",
+      "bucketId": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "buckets": [
+    {
+      "name": "ViabiHogar",
+      "type": "bucket",
+      "collectionIds": [
+        "bc15d4a3-fade-41a3-9e28-ca9e76b6dda0",
+        "60930c45-8c2f-4808-b7a4-9795c4fd0907",
+        "91e9c346-7c01-4538-81f8-782649f3ea98",
+        "e847db70-04b1-4491-b8a5-f8bf4c8f5400",
+        "15f94988-399c-4d8d-a7d0-41a6b62d68f0",
+        "f5dd72c7-51ce-4bf8-90b8-4856fe59cc42",
+        "5d0b196b-4a3f-4cc0-86e6-4cfdbfd575c0",
+        "5c0688f4-6d6d-4bc6-b56a-8c7a6e387c9a"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "581764dc-fb01-44aa-8fd2-5281373a0739",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "views": [],
+  "relationships": [],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "581764dc-fb01-44aa-8fd2-5281373a0739": "ViabiHogar",
+    "bc15d4a3-fade-41a3-9e28-ca9e76b6dda0": "proyectos_habitacionales",
+    "7ad03f6c-d0cd-4a28-9631-3a7931c0ce02": "_id",
+    "19bae22b-ed07-4e4f-931b-9950d0d0796d": "nombre_proyecto",
+    "9a51f982-16be-43a2-802d-5be3fe314bf2": "preci_base",
+    "42e9d80d-8522-433d-8105-848cf7bd5547": "gasto_mantenimiento",
+    "2e7a0e67-6f9f-4494-9adc-5d15f761b336": "metraje",
+    "7fcecda0-c143-49a2-b137-89520335b4f1": "tipo_vivienda",
+    "5d184973-1782-4841-a982-2b636f205118": "estado_comercial",
+    "00aebacf-92ec-4b9a-833a-1583b39925bb": "fecha_publicacion",
+    "fafc1871-d72e-489c-abbc-91ea7a961e3c": "ubicacion",
+    "7ddf5f8f-342c-409f-a607-b864dad43f06": "empresa",
+    "89bcae8b-607a-4937-9579-3ce8527da974": "seguridad",
+    "1346a57b-3d99-45ee-925e-42e7f5bfd9e9": "servicios_cercanos",
+    "ca0132f7-f080-4882-a328-f7bf0ecbfcf2": "opciones_movilidad",
+    "25976357-5d9d-4237-9001-3e454ad0683f": "subsidios_aplicables",
+    "84d273c8-30e0-45f4-95a3-e991d51d075b": "popularidad",
+    "24345c1b-1146-4762-b7ad-75dbae28f60a": "id_distrito",
+    "1f26d1e9-4a9a-4679-a5e3-f5424336ea94": "distrito",
+    "c2bd1b7a-4eda-49f7-9be5-ea86f9d4c33f": "provincia",
+    "ac20b52e-777c-48fd-a607-b514c7ff932c": "departamento",
+    "f77eb9db-d420-46a5-9df6-aee57ee68fbc": "zona_urbana",
+    "d655366a-24bc-45ce-865c-33e44ae9062d": "direccion",
+    "e092831b-b968-4fee-8ea3-ab3e2ec92c4b": "latitud",
+    "8eeec72d-91dc-486f-8935-3af69c117219": "longitud",
+    "6d267e63-0b3b-487c-a758-b33bb9f67d38": "id_empresa",
+    "52605042-7299-47c6-b350-c1887ab30c52": "razon_social",
+    "62adc730-81f1-4a40-aed6-115fd3eba2db": "id_indicador",
+    "3dc35551-b67a-45d3-a63e-e6972b70b233": "tasa_victimizacion",
+    "a3c7b494-c657-4f87-8c27-63f4630baa5c": "percepcion_inseguridad",
+    "0c169663-929c-4c77-a0c2-61abbf2441bf": "periodo_medicion",
+    "9ca75129-9b12-474b-867c-381cde6bdc59": "fuente",
+    "2a48e77c-d86d-4550-8f34-d4750071c593": "id_servicio",
+    "a4714a8a-dc63-4372-825a-a833c8a9c144": "nombre_servicio",
+    "16ef83be-fd2e-4a6d-8bb4-367a0c17d659": "tipo_servicio",
+    "253482cd-01c2-4c85-884b-a73b0baa0207": "distancia_km",
+    "e0224a89-632f-4581-85d2-525709d3bf77": "id_movilidad",
+    "31e2e181-1d9d-4e7f-a920-86cc4098b047": "medio_transporte",
+    "fdfc6cd3-63e7-4897-a838-6c6983b4a60f": "destino_referencia",
+    "fe264b0a-8f24-46c3-985d-35aaa3835cc2": "tiempo_estimado",
+    "41109628-b5da-46c0-b29f-6726f6e30bea": "costo_estimado",
+    "d990e9cd-6123-47d4-b488-aa5d89f31b70": "distancia_km",
+    "f92dcf4c-7dad-40a7-84ef-86a1fe03e72a": "id_subsidio",
+    "d6b54420-8707-44eb-b865-38818f28b166": "nombre_subsidio",
+    "f7acf676-ff5c-48b2-8a3d-19df29df97df": "monto_maximo",
+    "89a22e14-3b91-4f8c-9394-e838d3113a44": "vigente",
+    "ea2c92e7-038c-44d9-8f3a-6437f97ecb43": "total_favoritos",
+    "0b23ad28-0131-451a-964c-81c560fda369": "total_comparaciones",
+    "a1370b75-488b-4b35-8b62-fbeef04fa795": "total_leads",
+    "60930c45-8c2f-4808-b7a4-9795c4fd0907": "usuarios",
+    "e2592137-c4e9-4a42-97c4-ad9f4caadd5b": "_id",
+    "75099485-fee9-4eb6-a398-50bdc0fb317c": "nombre",
+    "0c9f37f1-a285-4bb2-9f39-2ed048de839a": "apellido",
+    "60963b79-fc50-4198-9d31-25c93200e105": "contrasena_hash",
+    "2b3e9a3f-f1b9-4760-abee-de1a3398ff8f": "telefono",
+    "84a9517b-f803-4070-876d-7640ad2358fd": "fecha_nacimiento",
+    "c5c167ae-6701-426e-a43f-680e1b799f96": "sector_socioeconomico",
+    "8642af34-a20d-43fb-9276-a930331bcac0": "fecha_registro",
+    "c2289eed-799b-4abd-8280-3f00065e2ea5": "perfil_financiero",
+    "33e0176d-6f1b-4bb9-b8e1-b84d42c23dfd": "favoritos",
+    "284a16e0-bffa-473c-886c-c559c442d4d7": "id_perfil",
+    "86fcfa03-7bf1-499b-9261-38145f1a96f8": "ingreso_mensual",
+    "d09da1de-d76e-44a8-a56b-a7736076cbc3": "ahorro_disponible",
+    "eb1a1ec8-8ad8-48b5-bb5f-291291d3ac28": "capacidad_endeudamiento",
+    "dca40d44-9a4d-496c-8ca9-e366149ae668": "fecha_actualizacion",
+    "83fa562b-7758-4acb-a434-1a6eb3f99366": "evaluaciones_subsidios",
+    "98f4e598-3b70-46fe-80bc-60f6b25e0308": "id_subsidio",
+    "bfdf105c-28d9-40f7-8515-462cd4bed369": "nombre_subsidio",
+    "793a9ebd-29c7-4942-8abb-293790f2a54a": "es_elegible",
+    "dce8dc88-70dc-4baa-b0f0-00127cfaec52": "fecha_evaluacion",
+    "fb2ecb42-3041-4df6-b4d6-7d9dc2c61d6e": "id_proyecto",
+    "f272c14e-6d26-43a4-940b-d1e621ca6468": "nombre_proyecto",
+    "1b673550-ab70-4adf-9c91-092772278c92": "fecha_guardado",
+    "91e9c346-7c01-4538-81f8-782649f3ea98": "comparaciones_viabilidad",
+    "18fbe8f2-35c5-442e-9146-412e1047eebe": "_id",
+    "6883b574-d5b1-4526-b3f4-aa33bca4d3e7": "id_usuario",
+    "3485d3c0-82ac-4f03-b348-03ff9ca1a53a": "fecha_comparacion",
+    "45493442-ef3d-4c73-beee-26930f4b133d": "resultado_resumen",
+    "6b282b83-88a0-4178-9dee-044bcde5153e": "proyectos_comparados",
+    "ffa04307-cb98-4800-8a29-ee032df6fc1f": "id_proyecto",
+    "b5cab69b-38c7-4727-b4df-b429095c6395": "nombre_proyecto",
+    "0fd8ae6b-3309-4d93-ad4b-71d2fdccdbb5": "costo_mensual",
+    "be9ec15d-2072-45fe-a155-de5d80dc6e06": "puntaje_viabilidad",
+    "e847db70-04b1-4491-b8a5-f8bf4c8f5400": "subsidios",
+    "bd0d2d41-bf83-4f98-a899-19dfdb2ca240": "_id",
+    "20161661-56a9-47d8-bea4-0c6b40e4e1c5": "nombre_subsidio",
+    "e8e461f8-8478-4dc6-a77e-7a2b0da1d141": "entidad_otorgante",
+    "4cb2f448-c3f7-4541-a49b-2678453390a6": "monto_maximo",
+    "1d328d71-287d-4f89-95f7-69bffaa709e9": "ingreso_max",
+    "243ddfc3-bf62-48cd-a0c3-7d977295c51a": "ahorro_min",
+    "9209dcdd-3507-4aaf-aee7-7ff0661a0624": "precio_vivienda",
+    "632501dd-8816-478d-81a0-891c9244532b": "descripcion_requisitos",
+    "050a0e8a-96de-4833-ac55-3520de197dd7": "vigente",
+    "15f94988-399c-4d8d-a7d0-41a6b62d68f0": "distritos",
+    "d1745a5e-b778-40ce-9254-5c8a52a6a4bf": "_id",
+    "91b073b8-239a-462d-be28-c3d0c1b19574": "nombre",
+    "95370a7e-f22c-4564-997f-eb39c22e7164": "zona_urbana",
+    "0713deb3-bd9f-4dde-8103-a8b1e98953ca": "provincia",
+    "275bfeeb-18bf-463e-abce-507ae6167983": "departamento",
+    "f290d5eb-f472-45b1-bc0d-dfe669d1208c": "indicadores_seguridad",
+    "7c5c404f-cb1f-4458-b167-360192275028": "id_provincia",
+    "71c087a4-fbdc-4692-93e9-34cd39ba72ea": "nombre",
+    "79260b5a-cbce-4c2b-b6a9-0b241c4d1878": "id_departamento",
+    "75d5bd11-13b4-4c54-ae1e-e16ae423004b": "nombre",
+    "4a829bb5-3d61-414f-a8b7-a0dd57e2172e": "id_indicador",
+    "dccbd197-9daf-48ad-8ed8-6cdfa4079cd0": "tasa_victimizacion",
+    "62115642-e1aa-4ff0-a69d-770fe848a8ad": "percepcion_inseguridad",
+    "19e057e8-8c34-4c88-bc4e-b936f31df46f": "periodo_medicion",
+    "e0b046a1-3586-475b-b953-62623154a527": "fuente",
+    "f5dd72c7-51ce-4bf8-90b8-4856fe59cc42": "servicios_esenciales",
+    "7f21d8a6-364a-4391-a9dc-e51c34b0d68c": "_id",
+    "e7b3d8be-4a5d-4d68-901f-de32f9e9dff0": "nombre_servicio",
+    "78061d5f-962c-4b60-98a0-f059f3d0b804": "direccion",
+    "f5100615-e905-4ec5-be59-5d768ba0754a": "id_distrito",
+    "f1bae857-d47c-45fd-8a1f-5be73d9c564f": "tipo_servicio",
+    "b04420f8-46e9-406c-be69-8a7ee9ff3264": "id_tipo_servicio",
+    "a18e1a5b-21d3-432a-b49b-9022ff79a3bc": "nombre",
+    "5d0b196b-4a3f-4cc0-86e6-4cfdbfd575c0": "empresas_desarrolladoras",
+    "1923b2fa-fba0-4655-aaba-b05e0e9fe1b4": "_id",
+    "888498c7-797a-4f42-ba3d-cf1379d47b80": "razon_social",
+    "2ac5c8c0-6f6d-42a7-bb57-e2078d20db11": "ruc",
+    "b4ea0f8a-684e-4009-8350-dfef135d3578": "telefono_contacto",
+    "fda217fc-cec1-4586-8e45-194855f9da9f": "correo_contacto",
+    "b25aa7f1-c729-4338-a58b-8732a8fc3f3e": "sitio_web",
+    "5c0688f4-6d6d-4bc6-b56a-8c7a6e387c9a": "leads",
+    "84f7e191-a097-4cd6-9619-c194976bbf93": "_id",
+    "4209baad-c480-4308-8c8b-c99c861893f0": "id_usuario",
+    "a335fa9f-503e-4e3a-80ec-0566eae5bc26": "id_proyecto",
+    "db5b6226-a224-4d16-9945-83278a83bcd8": "fecha_generacion",
+    "467699b4-1779-45ec-8927-9349ed4490b3": "estado_contacto",
+    "2c072c79-0de8-4670-a9d6-0f9fcb87a57e": "canal_origen"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "0beb6bd3-299f-4b7a-bd76-284e456d5776"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "c618b48a-8062-4349-bb3b-2e979b7112b1"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "79b84795-16ae-4262-b092-5628f4ec855c"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-12-02T05:17:41.747Z",
+  "GUID": "d6f039fe-7b64-4742-8b1d-b7fc17942fa0",
+  "isLineageEnabled": false,
+  "lastModifTS": "2026-12-02T06:53:15.100Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.2"
+  },
+  "hackoladeMeta": {},
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "bc15d4a3-fade-41a3-9e28-ca9e76b6dda0",
+            "x": 596,
+            "y": 1132,
+            "width": 297,
+            "height": 932,
+            "color": {}
+          },
+          {
+            "GUID": "60930c45-8c2f-4808-b7a4-9795c4fd0907",
+            "x": 910.2222493489583,
+            "y": 1128.4444173177085,
+            "width": 315,
+            "height": 482,
+            "color": {}
+          },
+          {
+            "GUID": "91e9c346-7c01-4538-81f8-782649f3ea98",
+            "x": 1242,
+            "y": 1120.4444173177085,
+            "width": 285,
+            "height": 212,
+            "color": {}
+          },
+          {
+            "GUID": "e847db70-04b1-4491-b8a5-f8bf4c8f5400",
+            "x": 1578.000015258789,
+            "y": 1118.4444173177085,
+            "width": 268,
+            "height": 194,
+            "color": {}
+          },
+          {
+            "GUID": "15f94988-399c-4d8d-a7d0-41a6b62d68f0",
+            "x": 1850.6666666666656,
+            "y": 1118.6666666666658,
+            "width": 317,
+            "height": 320,
+            "color": {}
+          },
+          {
+            "GUID": "f5dd72c7-51ce-4bf8-90b8-4856fe59cc42",
+            "x": 1242.3333384195969,
+            "y": 1353.4444173177087,
+            "width": 274.9999999999999,
+            "height": 164.66666666666657,
+            "color": {}
+          },
+          {
+            "GUID": "5d0b196b-4a3f-4cc0-86e6-4cfdbfd575c0",
+            "x": 1545.3333333333344,
+            "y": 1353.111083984375,
+            "width": 289,
+            "height": 140,
+            "color": {}
+          },
+          {
+            "GUID": "5c0688f4-6d6d-4bc6-b56a-8c7a6e387c9a",
+            "x": 1879.1110712687175,
+            "y": 1467.7777506510417,
+            "width": 230,
+            "height": 140,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 532,
+            "y": 1054.4444173177085,
+            "GUID": "581764dc-fb01-44aa-8fd2-5281373a0739"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300,
+          "options": []
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "f5dd72c7-51ce-4bf8-90b8-4856fe59cc42"
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
